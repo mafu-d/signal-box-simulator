@@ -46,6 +46,8 @@ const macros = [
   { keys: 'o2', levers: [13, 7] },
   { keys: 'i3', levers: [17, 14, 24] },
   { keys: 'o3', levers: [9, 21] },
+  { keys: 'ig', levers: [11, 12, 15, 17, 23] },
+  { keys: 'og', levers: [11, 15, 16, 3] },
 ];
 </script>
 

@@ -163,6 +163,13 @@ onMounted(() => {
           actionQueue.value.push({ id: point.id, newState: false });
         });
     }
+    props.macros.forEach((macro) => {
+      if (keyPress === macro.keys) {
+        macro.levers.forEach((id) => {
+          actionQueue.value.push({ id, newState: true });
+        })
+      }
+    });
     if (keyPress === "b") {
       bellButton.value.focus();
       bellButton.value.click();

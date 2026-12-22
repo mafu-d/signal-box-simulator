@@ -33,8 +33,19 @@ const levers = ref([
   new Signal(19, "Down Ptfm 1 Home", [13, 14], [6], 0),
   new Signal(20, "Down Loop Home Disc", [11, 12, 14], [3, 4, 13], 0),
 ]);
+
+const macros = [
+  { keys: 'i1', levers: [13, 14, 19] },
+  { keys: 'o1', levers: [3, 6] },
+  { keys: 'i2', levers: [10, 12, 14, 18] },
+  { keys: 'o2', levers: [10, 5] },
+  { keys: 'il', levers: [11, 12, 14, 20] },
+  { keys: 'ol', levers: [11, 4] },
+  { keys: 'ig', levers: [9, 11, 12, 14, 20] },
+  { keys: 'og', levers: [9, 11, 3] },
+];
 </script>
 
 <template>
-  <SignalBox v-show="isActive" :is-active="isActive" v-model="levers" :diagram-url="Diagram" />
+  <SignalBox v-show="isActive" :is-active="isActive" v-model="levers" :diagram-url="Diagram" :macros="macros" />
 </template>
