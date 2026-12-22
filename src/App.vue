@@ -46,7 +46,11 @@ const selectNext = () => {
 </template>
 
 <style>
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@400;700&display=swap");
+@font-face {
+  font-family: 'Jost';
+  font-weight: 400;
+  src: url(/jost.woff2) format('woff2');
+}
 
 :root {
   --signal: #d00;
