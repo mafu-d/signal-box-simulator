@@ -38,8 +38,17 @@ const levers = ref([
   new Signal(24, "Up Ptfm 3 Home", [14, 17], [6, 13, 15], 1),
   new Signal(25, "Up Ptfm 2 Disc", [13, 14, 17], [7, 15], 1),
 ]);
+
+const macros = [
+  { keys: 'i1', levers: [15, 17, 12, 23] },
+  { keys: 'o1', levers: [15, 16, 5] },
+  { keys: 'i2', levers: [10, 2] },
+  { keys: 'o2', levers: [13, 7] },
+  { keys: 'i3', levers: [17, 14, 24] },
+  { keys: 'o3', levers: [9, 21] },
+];
 </script>
 
 <template>
-  <SignalBox v-show="isActive" :is-active="isActive" v-model="levers" :diagram-url="Diagram" />
+  <SignalBox v-show="isActive" :is-active="isActive" v-model="levers" :diagram-url="Diagram" :macros="macros" />
 </template>

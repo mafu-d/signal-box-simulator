@@ -17,6 +17,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  macros: {
+    type: Array,
+    default: [],
+  }
 });
 
 const levers = defineModel();
@@ -107,8 +111,16 @@ const play = (what) => {
 //   console.info(msg);
 // };
 
+const actionQueue = ref([]);
+
 onMounted(() => {
   setLockState();
+
+  setInterval(() => {
+    if (!actionQueue.value.length) return;
+    const action = actionQueue.value.shift();
+    stateChanged(action);
+  }, 1000);
 
   document.addEventListener("keydown", (e) => {
     if (!props.isActive) return;
@@ -132,6 +144,24 @@ onMounted(() => {
         id: parseInt(keyPress),
         newState: !levers.value.find((lever) => lever.id == keyPress).state,
       });
+    }
+    if (keyPress === "r") {
+      console.log('Resetting everything');
+      levers.value
+        .filter((lever) => lever.type == 'signal' && lever.state)
+        .forEach(signal => {
+          actionQueue.value.push({ id: signal.id, newState: false });
+        });
+      levers.value
+        .filter((lever) => lever.type == 'fpl' && lever.state)
+        .forEach((fpl) => {
+          actionQueue.value.push({ id: fpl.id, newState: false });
+        });
+      levers.value
+        .filter((lever) => lever.type == 'point' && lever.state)
+        .forEach((point) => {
+          actionQueue.value.push({ id: point.id, newState: false });
+        });
     }
     if (keyPress === "b") {
       bellButton.value.focus();
