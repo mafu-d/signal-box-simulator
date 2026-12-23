@@ -36,7 +36,7 @@ const levers = ref([
 
 const macros = [
   { keys: 'i1', levers: [13, 14, 19] },
-  { keys: 'o1', levers: [3, 6] },
+  { keys: 'o1', levers: [13, 6] },
   { keys: 'i2', levers: [10, 12, 14, 18] },
   { keys: 'o2', levers: [10, 5] },
   { keys: 'il', levers: [11, 12, 14, 20] },
